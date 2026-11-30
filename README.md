@@ -9,6 +9,7 @@ Backend and DevOps engineer (new grad 2026). I build Go and Node.js services, sh
 | Project | Change | PR |
 |---|---|---|
 | Podman | Fixed a pod-lock hang: `--sdnotify=healthy` held the pod lock during the health wait, blocking `pod inspect` and `create --pod`; released the lock before the wait and added a BATS regression test | [podman#30112](https://github.com/podman-container-tools/podman/pull/30112) |
+| Longhorn (CNCF) | Fixed RWX workload pods staying on a dead NFS mount after a share-manager failover: the remount check used a strict `After` on one-second timestamps, so a replacement pod starting in the same second was skipped and never retried; now skips only when it started strictly before the request, with a same-second regression test | [longhorn-manager#5447](https://github.com/longhorn/longhorn-manager/pull/5447) |
 | Grafana | Fixed `MultiCombobox` stealing focus under React StrictMode, and Delete/Backspace on a chip clearing every selected item; both came from one wrong default `initialActiveIndex` | [grafana#136939](https://github.com/grafana/grafana/pull/136939) |
 | Backstage (CNCF) | Migrated the `bookmarks` plugin from Material UI to Backstage UI (React/TypeScript): removed all `@mui/*` dependencies and updated the Jest and Playwright e2e tests, keeping the workspace's 100% coverage gate | [community-plugins#12058](https://github.com/backstage/community-plugins/pull/12058) |
 | Flux (CNCF) | `flux get` / `flux reconcile` accept kubectl-style `TYPE/NAME` args, e.g. `hr/podinfo` | [flux2#6134](https://github.com/fluxcd/flux2/pull/6134) |
